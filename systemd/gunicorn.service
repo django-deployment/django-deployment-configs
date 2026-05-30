@@ -1,0 +1,24 @@
+[Unit]
+Description=gunicorn daemon for Django
+Requires=gunicorn.socket
+After=network.target
+
+[Service]
+# Replace with your deploy user/group and project path.
+User=youruser
+Group=www-data
+WorkingDirectory=/path/to/your/project
+EnvironmentFile=/path/to/your/project/.env
+ExecStart=/path/to/your/project/.venv/bin/gunicorn \
+    --config /path/to/your/project/gunicorn.conf.py \
+    config.wsgi:application
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=always
+RestartSec=3
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

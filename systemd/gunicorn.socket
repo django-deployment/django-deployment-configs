@@ -1,0 +1,10 @@
+[Unit]
+Description=gunicorn socket for Django
+
+[Socket]
+ListenStream=/run/gunicorn.sock
+SocketUser=www-data
+SocketMode=0660
+
+[Install]
+WantedBy=sockets.target
